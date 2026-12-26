@@ -58,6 +58,21 @@
   .leyenda i { width: 13px; height: 13px; float: left; margin-right: 7px; margin-top: 2px; border: 1px solid #555; }
   .leyenda small { display: block; color: #555; font-size: 10px; margin-left: 20px; margin-bottom: 3px; }
   .oculto { display: none !important; }
+  .panel-info {
+    position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    z-index: 2000; background: rgba(255, 255, 255, 0.98); padding: 18px 20px;
+    border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    width: 90%; max-width: 460px; max-height: 78vh; overflow-y: auto;
+    font-size: 12px; line-height: 1.5; color: #222;
+  }
+  .panel-info h3 { margin: 0 0 8px 0; color: #1B4F72; font-size: 14.5px; border-bottom: 1px solid #DDD; padding-bottom: 6px; }
+  .panel-info h4 { margin: 10px 0 3px 0; color: #0E6251; font-size: 12.5px; }
+  .panel-info ul { margin: 4px 0 8px 18px; padding: 0; }
+  .panel-info li { margin-bottom: 4px; }
+  .btn-cerrar-info {
+    float: right; background: #922B21; color: white; border: none;
+    border-radius: 5px; padding: 3px 9px; font-weight: bold; cursor: pointer; font-size: 11px;
+  }
 
   @media (max-width: 768px) {
     .panel-control {
@@ -97,6 +112,7 @@
   <div class="toggles-box">
     <button id="btnTogKPI" class="btn-toggle on" onclick="togglePanel('panelKPI', this)">📊 Ocultar Totales</button>
     <button id="btnTogLey" class="btn-toggle on" onclick="togglePanel('leyendaBox', this)">🗺️ Ocultar Leyenda</button>
+    <button id="btnTogInfo" class="btn-toggle" onclick="toggleInfo()">ℹ️ Guía / Alcance</button>
   </div>
 
   <div>Ventana: <span id="lblFecha" class="fecha-badge">Cargando...</span></div>
@@ -117,6 +133,33 @@
 </div>
 
 <div id="leyendaBox" class="leyenda"></div>
+<div id="panelInfo" class="panel-info oculto">
+  <button class="btn-cerrar-info" onclick="toggleInfo()">✕ Cerrar</button>
+  <h3>Guía Rápida: Qué es y cómo leer este visor</h3>
+  
+  <h4>✅ ¿Para qué fue diseñado?</h4>
+  <ul>
+    <li>Es una herramienta experimental de apoyo para <b>planificar operaciones rurales y visitas masivas a establecimientos</b> en ventanas de varias semanas (malla nacional de 0,1° × 0,1°, ~11 × 11 km).</li>
+    <li>Integra lluvia observada y pronosticada (ECMWF / NOAA / ERA5-Land), caudales satelitales (Copernicus GloFAS), niveles oficiales de ríos (DMH vía GEOlab-AEP) y partes viales del MOPC.</li>
+  </ul>
+
+  <h4>⛔ ¿Qué NO es este sistema?</h4>
+  <ul>
+    <li><b>No es un pronóstico horario puntual</b> para eventos personales (ej. saber si llueve a una hora exacta en Año Nuevo).</li>
+    <li><b>No es un sistema oficial de alerta pública</b> ni reemplaza los avisos de la Dirección de Meteorología e Hidrología (DMH).</li>
+  </ul>
+
+  <h4>📊 ¿Qué grado de confiabilidad tiene?</h4>
+  <ul>
+    <li>Las tormentas de verano tienen desplazamientos naturales de 24 a 48 horas: el acierto puntual día a día es de <b>~73%</b>, pero en <b>ventanas operativas semanales (5 a 7 días) alcanza el ~80%–85%</b>.</li>
+  </ul>
+
+  <h4>🌊 ¿Cómo se interpreta el Anegamiento?</h4>
+  <ul>
+    <li>Combina la lluvia acumulada + pronóstico con la <b>capacidad real de drenaje del suelo</b> (14 días en planicies del Chaco/Ñeembucú, 10 días en cuencas medias orientales y 5 días en zonas altas) más el nivel de los ríos principales.</li>
+    <li>Los puntos rojos indican cortes de rutas o puentes caídos reportados diariamente por el MOPC.</li>
+  </ul>
+</div>
 
 <style>/* required styles */
 
@@ -915,6 +958,12 @@ function togglePlay() {
 if (window.innerWidth <= 768) {
   togglePanel('panelKPI', document.getElementById('btnTogKPI'));
   togglePanel('leyendaBox', document.getElementById('btnTogLey'));
+}
+function toggleInfo() {
+  const el = document.getElementById('panelInfo');
+  const btn = document.getElementById('btnTogInfo');
+  const oculto = el.classList.toggle('oculto');
+  btn.classList.toggle('on', !oculto);
 }
 
 function actualizarLeyenda() {
