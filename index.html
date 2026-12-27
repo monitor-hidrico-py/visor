@@ -846,8 +846,10 @@ const DEF_VAL = new Array(0, 1);
 let capaActual = 'anegamiento', diaActual = 0, timerPlay = null;
 const map = L.map('map', { zoomControl: false }).setView([-23.4, -58.2], 6);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
-L.tileLayer: attribution: '© OpenStreetMap | Datos: ECMWF, GloFAS, DMH, MOPC, FUNDASSA (Referencial)
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+  attribution: '&copy; OpenStreetMap | Datos: ECMWF, GloFAS, DMH, MOPC, FUNDASSA (Referencial)'
 }).addTo(map);
+
 function colorAnegamiento(n) { return n===4?'#1B2631':n===3?'#2874A6':n===2?'#85C1E9':'#EBF5FB'; }
 function colorLluvia(m) { return m>100?'#08306B':m>60?'#08519C':m>35?'#2171B5':m>15?'#6BAED6':m>3?'#C6DBEF':'#F7FBFF'; }
 function colorBovinos(b, n) { return (n<3||b===0)?'#F4F6F7':b>20000?'#6C3483':b>8000?'#A569BD':b>2000?'#D2B4DE':'#EBDEF0'; }
