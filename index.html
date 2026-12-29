@@ -1006,6 +1006,55 @@ function actualizarLeyenda() {
       '<i style="background:#6C3483"></i> <b>> 20.000 cab.:</b> Núcleo crítico prioritario' + itemMOPC;
   }
 }
+function actualizarKPIs() {
+  let c4 = 0, e4 = 0, b4 = 0, e3 = 0, b3 = 0, dic = DATOS_DIA[diaActual] || {};
+  GRILLA_GEO.features.forEach(f => {
+    const p = f.properties, reg = dic[p.id_cuadrante] || DEF_VAL;
+    if (reg[1] === 4) { c4++; e4 += p.estab; b4 += p.bov; }
+    else if (reg[1] === 3) { e3 += p.estab; b3 += p.bov; }
+  });
+  document.getElementById('kpiCuad4').innerText = c4.toLocaleString('es-PY') + ' cuad.';
+  document.getElementById('kpiEstab4').innerText = e4.toLocaleString('es-PY') + ' est.';
+  document.getElementById('kpiBov4').innerText = b4.toLocaleString('es-PY') + ' cab.';
+  document.getElementById('kpiEstab3').innerText = e3.toLocaleString('es-PY') + ' est.';
+  document.getElementById('kpiBov3').innerText = b3.toLocaleString('es-PY') + ' cab.';
+}
+
+function actualizarMapa(val) {
+  diaActual = parseInt(val);
+  document.getElementById('lblFecha').innerText = FECHAS_MAPA[diaActual] || diaActual;
+  capaGrilla.setStyle(estiloFeature);
+  actualizarKPIs();
+}
+
+function cambiarCapa(c, btn) {
+  capaActual = c;
+  document.querySelectorAll('.btn-capa').forEach(x => x.classList.remove('activo'));
+  btn.classList.add('activo');
+  capaGrilla.setStyle(estiloFeature);
+  actualizarLeyenda();
+}
+
+function togglePlay() {
+  const btn = document.getElementById('btnPlay'), sl = document.getElementById('sliderDia');
+  if (timerPlay) { clearInterval(timerPlay); timerPlay = null; btn.innerText = '▶ Play'; }
+  else {
+    btn.innerText = '⏸ Pausa';
+    timerPlay = setInterval(() => {
+      let nx = parseInt(sl.value) + 1;
+      if (nx > parseInt(sl.max)) nx = parseInt(sl.min);
+      sl.value = nx; actualizarMapa(nx);
+    }, 850);
+  }
+}
+
+if (window.innerWidth <= 768) {
+  togglePanel('panelKPI', document.getElementById('btnTogKPI'));
+  togglePanel('leyendaBox', document.getElementById('btnTogLey'));
+}
+
+actualizarLeyenda();
+actualizarMapa(0);
 
 </script>
 </body>
