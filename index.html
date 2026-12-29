@@ -137,34 +137,32 @@
 <div id="leyendaBox" class="leyenda"></div>
 <div id="panelInfo" class="panel-info oculto">
   <button class="btn-cerrar-info" onclick="toggleInfo()">✕ Cerrar</button>
-  <h3>Guía Rápida: Qué es y cómo leer este visor</h3>
-  
-  <h4>✅ ¿Para qué fue diseñado?</h4>
+  <h3>Guía Rápida: Alcance y Metodología (Piloto v0.1.2)</h3>
+
+  <h4>✅ ¿Para qué fue diseñado y cuál es su unidad de análisis?</h4>
   <ul>
-    <li>Es una herramienta experimental de apoyo para <b>planificar operaciones rurales y visitas masivas a establecimientos</b> en ventanas de varias semanas (malla nacional de 0,1° × 0,1°, ~11 × 11 km).</li>
-    <li>Integra lluvia observada y pronosticada (ECMWF / NOAA / ERA5-Land), caudales satelitales (Copernicus GloFAS), niveles oficiales de ríos (DMH vía GEOlab-AEP) y partes viales del MOPC.</li>
+    <li>Herramienta experimental interna de apoyo para <b>planificar operaciones rurales y visitas masivas a establecimientos</b> dentro de ventanas de pocas semanas.</li>
+    <li>La unidad básica de información es el <b>cuadrante regular de 0,1° × 0,1° (~11 × 11 km; 3.728 celdas nacionales)</b>, representando promedios areales y no mediciones puntuales de un pluviómetro de casco.</li>
+    <li><b>Lluvia Móvil 3d:</b> Muestra el <b>acumulado (suma total en mm) de 3 días consecutivos</b> (el día seleccionado más los 2 días previos) para filtrar desplazamientos horarios de tormentas. En el <b>Día 0 (HOY)</b> muestra el pronóstico de 0–24 h, que al día siguiente se reemplaza automáticamente por el dato observado (ERA5-Land).</li>
   </ul>
 
   <h4>⛔ ¿Qué NO es este sistema?</h4>
   <ul>
-    <li><b>No es un pronóstico horario puntual</b> para eventos personales (ej. saber si llueve a una hora exacta en Año Nuevo).</li>
-    <li><b>No es un sistema oficial de alerta pública</b> ni reemplaza los avisos de la Dirección de Meteorología e Hidrología (DMH).</li>
+    <li><b>No es un pronóstico horario puntual</b> para eventos personales ni reemplaza la información plubiométrica oficial (DHM) ni de pluviómetros locales.</li>
+    <li><b>No es un sistema oficial de alerta temprana</b> ni sustituye los avisos de la Dirección de Meteorología e Hidrología (DMH).</li>
   </ul>
 
-  <h4>📊 ¿Qué grado de confiabilidad tiene?</h4>
+  <h4>📊 Confiabilidad y Estado de Validación</h4>
   <ul>
-    <li>Las tormentas de verano tienen desplazamientos naturales de 24 a 48 horas: el acierto puntual día a día es de <b>~73%</b>, pero en <b>ventanas operativas semanales (5 a 7 días) alcanza el ~80%–85%</b>.</li>
-  </ul>
-  <h4>⚖️ Créditos y Alcance de los Datos</h4>
-  <ul>
-    <li><b>Autoría y Desarrollo:</b> Iniciativa conceptual y desarrollo técnico de <b>José Naranjo</b> (Consultor), asistido por herramientas de Inteligencia Artificial, en el marco de su colaboración técnica con <b>FUNDASSA</b>.</li>
-    <li><b>Datos Productivos y Ganaderos:</b> Los registros de establecimientos y población bovina provienen de bases operativas internas de <b>FUNDASSA (FUNDAPP)</b> y tienen carácter <b>estrictamente referencial</b>. No poseen valor censal oficial ni sustituyen a los registros oficiales proporcionados por el sistema <b>SIGOR-SENACSA</b>.</li>
+    <li><b>Precipitación:</b> Validada contra el Anuario DMH 2025 (sesgo anual de <b>+3,5%</b>) y auditada diariamente en vivo frente a la red sinóptica OMM/DMH. El acierto operativo asciende de <b>~73%</b> (día puntual) a <b>~80%–85% en ventanas semanales (5 a 7 días)</b>.</li>
+    <li><b>Anegamiento (0–100 pts):</b> Integra lluvia antecedente + pronóstico con la <b>inercia de drenaje por región</b> (14 días en Chaco/Ñeembucú, 10 días en cuencas medias orientales y 5 días en zonas altas), cotas oficiales de 31 puertos DMH (vía GEOlab-AEP) y caudales GloFAS. <b>Sus umbrales de transitabilidad se encuentran en fase activa de calibración y validación en terreno (Ene–Feb 2027).</b></li>
+    <li>Los puntos rojos indican cortes de rutas y puentes caídos reportados diariamente por el MOPC.</li>
   </ul>
 
-  <h4>🌊 ¿Cómo se interpreta el Anegamiento?</h4>
+  <h4>⚖️ Créditos, Tecnología y Alcance de los Datos</h4>
   <ul>
-    <li>Combina la lluvia acumulada + pronóstico con la <b>capacidad real de drenaje del suelo</b> (14 días en planicies del Chaco/Ñeembucú, 10 días en cuencas medias orientales y 5 días en zonas altas) más el nivel de los ríos principales.</li>
-    <li>Los puntos rojos indican cortes de rutas o puentes caídos reportados diariamente por el MOPC.</li>
+    <li><b>Autoría y Recurso Tecnológico:</b> Desarrollo conceptual y técnico de <b>José Naranjo</b> (Consultor) joselnaranjoy@gmail.com, asistido por herramientas de Inteligencia Artificial, en colaboración técnica con <b>FUNDASSA</b>. Construido íntegramente sobre tecnologías abiertas y gratuitas (<b>Python, QGIS, PostgreSQL/PostGIS, OSRM, Leaflet y GitHub</b>) y fuentes hidrometeorológicas públicas (ECMWF, NOAA, Copernicus, DMH, GEOlab-AEP y MOPC).</li>
+    <li><b>Datos Ganaderos:</b> Los registros de establecimientos y bovinos provienen de bases operativas internas de <b>FUNDASSA (FUNDAPP)</b> con carácter <b>estrictamente referencial</b>. No tienen valor censal oficial ni sustituyen a los registros y reportes de <b>SIGOR-SENACSA</b>.</li>
   </ul>
 </div>
 
@@ -849,7 +847,7 @@ let capaActual = 'lluvia', diaActual = 0, timerPlay = null;
 const map = L.map('map', { zoomControl: false }).setView([-23.4, -58.2], 6);
 L.control.zoom({ position: 'bottomright' }).addTo(map);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
-  attribution: '&copy; OpenStreetMap | Datos: ECMWF, GloFAS, DMH, MOPC, FUNDASSA (Referencial)'
+  attribution: '&copy; Esri, USGS, NOAA | Datos: ECMWF, GloFAS, DMH, MOPC, FUNDASSA (Referencial)'
 }).addTo(map);
 
 function colorAnegamiento(n) { return n===4?'#1B2631':n===3?'#2874A6':n===2?'#85C1E9':'#EBF5FB'; }
