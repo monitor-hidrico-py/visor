@@ -111,11 +111,11 @@
 
   <div class="toggles-box">
     <button class="btn-toggle" onclick="forzarRecarga()">🔄 Actualizar</button>
-    <button id="btnTogKPI" class="btn-toggle on" onclick="togglePanel('panelKPI', this)">📊 Ocultar Totales</button>
-    <button id="btnTogLey" class="btn-toggle on" onclick="togglePanel('leyendaBox', this)">🗺️ Ocultar Leyenda</button>
+    <button id="btnTogKPI" class="btn-toggle" onclick="togglePanel('panelKPI', this)">📊 Ver Totales</button>
+    <button id="btnTogLey" class="btn-toggle" onclick="togglePanel('leyendaBox', this)">🗺️ Ver Leyenda</button>
     <button id="btnTogInfo" class="btn-toggle" onclick="toggleInfo()">ℹ️ Guía / Alcance</button>
-
   </div>
+
 
   <div>Ventana: <span id="lblFecha" class="fecha-badge">Cargando...</span></div>
   <div class="slider-row">
@@ -1048,10 +1048,6 @@ function togglePlay() {
   }
 }
 
-if (window.innerWidth <= 768) {
-  togglePanel('panelKPI', document.getElementById('btnTogKPI'));
-  togglePanel('leyendaBox', document.getElementById('btnTogLey'));
-}
 
 actualizarLeyenda();
 actualizarMapa(0);
